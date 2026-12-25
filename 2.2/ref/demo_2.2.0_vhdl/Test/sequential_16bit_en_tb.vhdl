@@ -29,7 +29,7 @@ architecture Behavior of sequential_16bit_en_tb is
       Config_accessC : out   std_logic_vector( 55 downto 0);
 
       CLK             : in    std_logic;
-      resetn          : in    std_logic;
+      reset_n         : in    std_logic;
       ComActive       : out   std_logic;
       ReceiveLED      : out   std_logic;
       Rx              : in    std_logic;
@@ -63,7 +63,7 @@ architecture Behavior of sequential_16bit_en_tb is
   signal oeb_gold   : std_logic_vector(27 downto 0);
 
   signal CLK             : std_logic;
-  signal resetn          : std_logic;
+  signal reset_n         : std_logic;
   signal SelfWriteStrobe : std_logic;
   signal SelfWriteData   : std_logic_vector(31 downto 0);
   signal ComActive       : std_logic;
@@ -126,7 +126,7 @@ begin
       Config_accessC => Config_access,
 
       CLK             => CLK,
-      resetn          => resetn,
+      reset_n          => reset_n,
       SelfWriteStrobe => SelfWriteStrobe,
       SelfWriteData   => SelfWriteData,
 
@@ -174,7 +174,7 @@ begin
 
   begin
 
-    resetn          <= '0';
+    reset_n          <= '0';
     SelfWriteStrobe <= '0';
     SelfWriteData   <= (others => '0');
 
@@ -191,9 +191,9 @@ begin
     bitstream <= readmemh("bitstream.hex");
     wait for 100 ps;
     report "Bitstream loaded into memory array";
-    resetn    <= '0';
+    reset_n    <= '0';
     wait for 10000 ps;
-    resetn    <= '1';
+    reset_n    <= '1';
     wait for 10000 ps;
 
     for Verilog_Repeat in 1 to 20 loop

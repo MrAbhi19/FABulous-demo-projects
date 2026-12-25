@@ -9,7 +9,7 @@ module sequential_16bit_en_tb ();
     wire [55:0] A_cfg, B_cfg;
 
     reg         CLK                 = 1'b0 ;
-    reg         resetn              = 1'b1 ;
+    reg         reset_n             = 1'b1 ;
     reg         self_write_strobe   = 1'b0 ;
     reg  [31:0] self_write_data     = 32'b0;
     reg         rx                  = 1'b1 ;
@@ -27,7 +27,7 @@ module sequential_16bit_en_tb ();
         .A_config_C     (A_cfg          ),
         .B_config_C     (B_cfg          ),
         .CLK            (CLK            ),
-        .resetn         (resetn         ),
+        .reset_n        (reset_n        ),
         .SelfWriteStrobe(self_write_strobe),
         .SelfWriteData  (self_write_data  ),
         .Rx             (rx             ),
@@ -87,9 +87,9 @@ module sequential_16bit_en_tb ();
 
 
         #100;
-        resetn = 1'b0;
+        reset_n = 1'b0;
         #10000;
-        resetn = 1'b1;
+        reset_n = 1'b1;
         #10000;
         repeat (20) @(posedge CLK);
         #2500;

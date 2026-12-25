@@ -29,7 +29,7 @@ module dsp_alltest_tb ();
         .A_config_C     (A_cfg            ),
         .B_config_C     (B_cfg            ),
         .CLK            (CLK              ),
-        .resetn         (resetn           ),
+        .reset_n        (reset_n          ),
         .SelfWriteStrobe(self_write_strobe),
         .SelfWriteData  (self_write_data  ),
         .Rx             (rx               ),
@@ -79,9 +79,9 @@ module dsp_alltest_tb ();
         end
 
         #100;
-        resetn = 1'b0;
+        reset_n = 1'b0;
         #10000;
-        resetn = 1'b1;
+        reset_n = 1'b1;
         #10000;
         repeat (20) @(posedge CLK);
         #2500;
