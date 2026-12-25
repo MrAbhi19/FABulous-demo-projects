@@ -13,7 +13,7 @@ module dsp_alltest_tb ();
     wire [55:0] A_cfg, B_cfg;
 
     reg         CLK               = 1'b0;
-    reg         resetn            = 1'b1;
+    reg         reset_n           = 1'b1;
     reg         self_write_strobe = 1'b0;
     reg  [31:0] self_write_data   = 32'b0;
     reg         rx                = 1'b1;

@@ -64,7 +64,7 @@ architecture Behavior of dsp_alltest_tb is
   signal Config_access : std_logic_vector(55 downto 0);
 
   signal CLK             : std_logic;
-  signal resetn          : std_logic;
+  signal reset_n         : std_logic;
   signal SelfWriteStrobe : std_logic;
   signal SelfWriteData   : std_logic_vector(31 downto 0);
   signal ComActive       : std_logic;

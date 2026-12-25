@@ -26,7 +26,7 @@ entity eFPGA_top is
         T_top      : out STD_LOGIC_VECTOR( 27 downto 0 );
         -- Config related ports
         CLK        : in STD_LOGIC;
-        resetn     : in STD_LOGIC;
+        reset_n    : in STD_LOGIC;
         SelfWriteStrobe : in STD_LOGIC;
         SelfWriteData : in STD_LOGIC_VECTOR( 31 downto 0 );
         Rx         : in STD_LOGIC;
@@ -100,7 +100,7 @@ component eFPGA_Config is
     Rx                   : in    std_logic;
     SelfWriteData        : in    std_logic_vector(31 downto 0);
     SelfWriteStrobe      : in    std_logic;
-    resetn               : in    std_logic;
+    reset_n              : in    std_logic;
     s_clk                : in    std_logic;
     s_data               : in    std_logic
   );
@@ -1020,7 +1020,7 @@ eFPGA_Config_inst : eFPGA_Config
     )
     Port map(
         CLK => CLK,
-        resetn => resetn,
+        reset_n => reset_n,
         Rx => Rx,
         ComActive => ComActive,
         ReceiveLED => ReceiveLED,

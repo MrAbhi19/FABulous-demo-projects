@@ -19,7 +19,7 @@ module eFPGA_top
         output  [27:0] T_top,
         //Config related ports
         input  CLK,
-        input  resetn,
+        input  reset_n,
         input  SelfWriteStrobe,
         input  [31:0] SelfWriteData,
         input  Rx,
@@ -56,7 +56,7 @@ eFPGA_Config
     eFPGA_Config_inst
     (
     .CLK(CLK),
-    .resetn(resetn),
+    .reset_n(reset_n),
     .Rx(Rx),
     .ComActive(ComActive),
     .ReceiveLED(ReceiveLED),
